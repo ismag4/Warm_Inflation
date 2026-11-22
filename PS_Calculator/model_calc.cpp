@@ -10,8 +10,8 @@ int Nrealz = 2500; //Number of realizations for SDE
 
 //Klist lower and upper bounds in log10
 double klow = -6.0;
-double kup = 2.0;
-int npts = 40; 
+double kup = 17.0;
+int npts = 300; 
 
 int want_Np_autocalc = 1; //Set to 1 if you want the solver to calculate Np itself otherwise set 0. In both cases supply Np
 int verbose = 0; //Set to one if you want to see the error messages
@@ -50,7 +50,6 @@ extern "C" {
 	auto Vdd = [V0](double phi) -> double {
     	return 3.0*V0*pow(phi,2.0);
 	};
-
 
 // ============================================================
 // 2. Initial conditions
@@ -334,6 +333,21 @@ extern "C" {
 
         bg_solver (V,Vd,Vdd,Ups,pT_Ups,pph_Ups,Cr,Np,phi_ini,php_ini,T_ini,therm,kp,klow,kup,EM_step,npts,Nrealz,want_Np_autocalc,want_FP,wi2easy,verbose,rad_noise); //Calculates the power-spectrum
     }  //Model Specification ends
+    double get_Qstar() {
+    	return Qstar_glob;
+	}
+
+    double get_phistar() {
+    	return phistar_glob;
+	}
+
+    double get_Tstar() {
+    	return Tstar_glob;
+	}
+
+    double get_Npivot() {
+    	return Npivot_glob;
+	}
 
     //Function to set the global variables
     void set_globals (double kpivot, double Em_h, int N_realizations, double kmax, double kmin, int points_bw_k, int Np_calc, int verbosity, int FP_approach,int want_wi2easy) {
@@ -384,6 +398,10 @@ extern "C" {
     void clear_P() {
         Plist = vector<double> ();
         Nend = 0.0;
+        Qstar_glob = 0.0;
+	phistar_glob = 0.0;
+	Tstar_glob = 0.0;
+	Npivot_glob = 0.0;
         rngen.seed(std::chrono::system_clock::now().time_since_epoch().count() ^std::random_device{}() ^omp_get_thread_num() ^getpid()); //Reset global RNG after exit
     }
     void clear_k() { //Also clears bg vectors

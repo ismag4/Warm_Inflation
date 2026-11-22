@@ -86,6 +86,8 @@ params:
     latex: N_P
 sampler:
   mcmc:
+    sampler_type: mcmc
+    supports_periodic_params: true
     burn_in: 0
     max_tries: 100000d
     covmat: null
@@ -120,6 +122,6 @@ sampler:
     oversample: null
     drag_limits: null
     fallback_covmat_scale: 4
-    version: 3.5.7
+    version: 3.6.2
 output: quartic_T3
-version: 3.5.7
+version: 3.6.2

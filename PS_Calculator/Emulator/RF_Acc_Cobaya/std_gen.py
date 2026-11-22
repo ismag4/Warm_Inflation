@@ -1,7 +1,7 @@
 import numpy as np
 import llihood_Observables as L
 
-x = [23.6895,538.664,0.311553,2.05237e-15,1.0,3,0,0,0] #should match the function signature
+x = [23.6895,107.65,0.311553,2.05237e-15,1.0,3,0,0,0] #should match the function signature
 
 ln10As = []
 ns = []

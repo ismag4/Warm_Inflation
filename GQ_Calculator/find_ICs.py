@@ -5,8 +5,8 @@ from cffi import FFI
 ffi = FFI()
 
 #fixed model parameters (add more depending on the WI model):
-gst = 100.0 
-V0 = 1e-14
+gst = 107.65 
+V0 = 1.188394e-18
 
 #Upsilon parameters
 p = int(3)

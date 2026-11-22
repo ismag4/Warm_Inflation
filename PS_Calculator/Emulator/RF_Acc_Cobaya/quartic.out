@@ -1,0 +1,13 @@
+nohup: ignoring input
+<frozen runpy>:128: RuntimeWarning: 'cobaya.run' found in sys.modules after import of package 'cobaya', but prior to execution of 'cobaya.run'; this may result in unpredictable behaviour
+[output] Output to be read-from/written-into folder 'chains', with prefix 'quartic_T3'
+[stb] Initialized external likelihood.
+[mcmc] Getting initial point... (this may take a few seconds)
+[mcmc] Initial point: logphi0:0.5578737, loggst:1.596801, logV0:-22.47991, logQ0:2.111677
+[model] Measuring speeds... (this may take a few seconds)
+[model] Setting measured speeds (per sec): {stb: 0.0083}
+[mcmc] Covariance matrix not present. We will start learning the covariance of the proposal earlier: R-1 = 30 (would be 2 if all params loaded).
+[mcmc] Sampling!
+[mcmc] Progress @ 2026-11-18 15:40:12 : 1 steps taken, and 0 accepted.
+[mcmc] Progress @ 2026-11-18 15:43:56 : 2 steps taken, and 0 accepted.
+[mcmc] Progress @ 2026-11-18 15:49:28 : 4 steps taken, and 0 accepted.

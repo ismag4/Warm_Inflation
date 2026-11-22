@@ -42,7 +42,7 @@ yobs = np.array([3.0586,0.9726]) #,-0.0045])
 yerr = np.array([0.0094,0.0028]) #,0.0067])
 
 #Determined by running the solver 50times over the same input parameters for 2048 realizations and 50 points b/w k
-yerr_solver = np.array([0.008,0.003]) #,0.0009])
+yerr_solver = np.array([0.017728460585042512,0.005308559090144947]) #,0.0009])
 
 scale = yerr + yerr_solver
 
@@ -59,13 +59,13 @@ def fitting_fn(lnk,lnAs,ns,alphs,betas):
 #set globals 
 kp = 0.05 #pivot scale in Mpc^-1 
 em_step = 1e-5 #step-size for SDE solver 
-Nrealz = int(2048) #number of realizations over which to average, higher number leads to more compute time 
+Nrealz = int(250) #int(2048) #number of realizations over which to average, higher number leads to more compute time 
 kmax = np.log10(1e2) #in log10 -> actual kmax used internally is 10^kmax 
 kmin = np.log10(1e-6) #in log10 
 points_k = int(50) #number of points to be calculated between the k values specified 
 Np_autocalc = int(1) # can be set to either 1 (for internal automatic calculation of N_pivot) or 0 (specify an N_pivot value) | in both cases a value for the Np parameter needs to be passed. 
 verbosity = int(0) #can be set to either 1 or 0, when set to 1 the error messages will be printed if encountered any.
-want_FP = int(1) #Enable faster determinisitc (Fokker-Planck) approach
+want_FP = int(0) #Enable faster determinisitc (Fokker-Planck) approach
 wi2easy = int(0) #Enable (1) or disable (0) wi2easy like treatment of quantum-noise
 
 

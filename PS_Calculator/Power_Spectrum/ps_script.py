@@ -16,7 +16,7 @@ Nrealz = 2048
 
 kmax = 2.0
 kmin = -6.0
-points_k = 50
+points_k = 2000
 
 Np_autocalc = 1
 verbosity = 1
@@ -46,18 +46,18 @@ fname_ps = "ps.dat"
 # SM particles only: 106.75
 # SM particles + thermalized inflaton: 107.75
 
-therm = 0
-gst = 106.75
+therm = 1
+gst = 107.75
 
 # Inflationary parameters
 # IMPORTANT: These values are provisional.
 # They must be replaced by the parameters selected
 # to reproduce the reference model.
 
-V0 = 2.05237e-15
+V0 = 1.188394e-18 #2.05237e-15
 
-Q0 = 0.311553
-phi0 = 23.6895
+Q0 = 3.162278 #0.311553
+phi0 = 17.166667 #23.6895
 
 Np = 1.0
 

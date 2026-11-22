@@ -42,6 +42,11 @@ double atol_bg = 1e-14; //Sets absolute tolerance for all the integrators
 double rtol_bg = 1e-12; //Sets relative tolerance for all the integrators
 
 double PT_kp = 0.0;
+// Background quantities evaluated at the pivot scale
+double Qstar_glob = 0.0;
+double phistar_glob = 0.0;
+double Tstar_glob = 0.0;
+double Npivot_glob = 0.0;
 
 //Function to terminate root finding algorithm with some epsilon.
 struct root_stop  {
@@ -284,6 +289,15 @@ void bg_solver (const function<double(double)> &V, const function<double(double)
         else {
             Npp = Np;
         }
+    Npivot_glob = Npp;
+
+    phistar_glob = phiasN(Npp);
+    double phpstar = phpasN(Npp);
+    Tstar_glob = TasN(Npp);
+
+    double Hstar = H(phistar_glob, phpstar, Tstar_glob);
+
+    Qstar_glob = Ups(phistar_glob, Tstar_glob) / (3.0 * Hstar);
     }
     catch (const exception& e) {
         if (verbose == 1) {
