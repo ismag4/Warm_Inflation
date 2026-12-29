@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 
 LIBRARY = ROOT.parent / "libmodel.so"
 
-OUTPUT = ROOT / "Scan_Qphi_As_normalized"
+OUTPUT = ROOT / "Scan_alpha_attractor_E_model"
 
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -53,6 +53,9 @@ NP = 1.0
 
 THERM = 1
 RAD_NOISE = 0
+
+ALPHA = 1.0
+N = 1.0
 
 # Legacy parameters
 P = 3
@@ -204,6 +207,8 @@ ffi.cdef("""
         double gst,
         double Q_ini,
         double V0,
+        double alpha,
+        double n,
         double Np,
         int p,
         int c,
@@ -280,6 +285,8 @@ def run_model(phi_ini, Q_ini, V0):
         GST,
         float(Q_ini),
         float(V0),
+        ALPHA,
+        N
         NP,
         P,
         C,
@@ -335,6 +342,8 @@ def run_model(phi_ini, Q_ini, V0):
 
     return {
         "V0": V0,
+        "alpha": ALPHA,
+        "n": N,
         "As": As,
         "ns": ns,
         "r": r,
@@ -625,6 +634,8 @@ def save_results(results, filename):
     fields = [
         "Q_ini",
         "phi_ini",
+        "alpha",
+        "n",
         "V0",
         "Qstar",
         "phistar",
@@ -693,6 +704,8 @@ def main():
             print("=" * 70)
 
             run_name = (
+                f"alpha_{ALPHA:.3f}_"
+                f"n_{N:1.f}_"
                 f"Qini_{Q_ini:.4e}_"
                 f"phiini_{phi_ini:.5f}"
             )
