@@ -21,7 +21,7 @@ int wi2easy = 0; //enable (1) or disable (0) wi2easy like treatment of quantum-n
 
 extern "C" {
 
-    void model (double phi_ini,double gst,double Q_ini,double V0,double Np,int p,int c,int therm,int rad_noise) {
+    void model (double phi_ini,double gst,double Q_ini,double V0,double alpha,double n,double Np,int p,int c,int therm,int rad_noise) {
 
         double Cr =  ((M_PI*M_PI) / 30.0) * gst;
         double php_ini=0.0;
@@ -29,27 +29,42 @@ extern "C" {
         double Cy=0.0;
 
         //#### Model Definition here ####//
+	        
+// ============================================================
+// E-model alpha-attractor
+// V(phi) = V0 * (1 - exp(-a*phi))^(2n)
+// ============================================================
 
-        
-        //#### Quartic model definition based in arXiv 2504.20943 ####//
+    const double Mpl = 1.0;
 
-        // ============================================================
-        // 1. Inflationary potential
-        // ============================================================
+    const double a = sqrt(2.0/(3.0*alpha))/Mpl;
 
-        // ============================================================
+    // Inflationary potential
+    auto V = [V0,a,n](double phi) -> double {
 
-	auto V = [V0](double phi) -> double {
-	return (V0/4.0)*pow(phi,4.0);	
-	};
+        double x = exp(-a*phi);
 
-	auto Vd = [V0](double phi) -> double {
-    	return V0*pow(phi,3.0);
-	};
+        return V0*pow(1.0-x,2.0*n);
+    };
 
-	auto Vdd = [V0](double phi) -> double {
-    	return 3.0*V0*pow(phi,2.0);
-	};
+    // First derivative
+    auto Vd = [V0,a,n](double phi) -> double {
+
+        double x = exp(-a*phi);
+
+        return 2.0*n*a*V0*x*
+            pow(1.0-x,2.0*n-1.0);
+    };
+
+    // Second derivative
+    auto Vdd = [V0,a,n](double phi) -> double {
+
+        double x = exp(-a*phi);
+
+        return 2.0*n*a*a*V0*x*
+            pow(1.0-x,2.0*n-2.0)*
+            (2.0*n*x-1.0);
+    };
 
 // ============================================================
 // 2. Initial conditions
