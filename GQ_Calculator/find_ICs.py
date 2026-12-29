@@ -6,7 +6,7 @@ ffi = FFI()
 
 #fixed model parameters (add more depending on the WI model):
 gst = 107.65 
-V0 = 1.188394e-18
+V0 = 1.223951e-14
 
 #Upsilon parameters
 p = int(3)

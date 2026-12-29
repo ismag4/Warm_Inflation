@@ -54,10 +54,10 @@ gst = 107.75
 # They must be replaced by the parameters selected
 # to reproduce the reference model.
 
-V0 = 1.188394e-18 #2.05237e-15
+V0 = 1.223951e-14 #2.05237e-15
 
-Q0 = 3.162278 #0.311553
-phi0 = 17.166667 #23.6895
+Q0 = 0.000316 #0.311553
+phi0 = 26.5000 #23.6895
 
 Np = 1.0
 

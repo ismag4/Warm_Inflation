@@ -5,8 +5,8 @@ ffi = FFI()
 
 #fixed model parameters (add more depending on the WI model):
 #The values here should match the find_ICs.py values
-gst = 100.0 
-V0 = 1e-14
+gst = 107.65 
+V0 = 1.223951e-14
 
 #Upsilon parameters
 p = int(3)
